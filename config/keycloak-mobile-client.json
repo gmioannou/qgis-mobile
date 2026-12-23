@@ -1,0 +1,49 @@
+{
+  "clientId": "qgis-platform-mobile",
+  "name": "QGIS Platform Mobile",
+  "description": "Android public client supporting the native platform/username/password connection form and PKCE.",
+  "enabled": true,
+  "protocol": "openid-connect",
+  "publicClient": true,
+  "bearerOnly": false,
+  "standardFlowEnabled": true,
+  "implicitFlowEnabled": false,
+  "directAccessGrantsEnabled": true,
+  "serviceAccountsEnabled": false,
+  "redirectUris": ["org.qgisplatform.mobile:/oauth2redirect"],
+  "webOrigins": [],
+  "fullScopeAllowed": true,
+  "attributes": {
+    "pkce.code.challenge.method": "S256",
+    "post.logout.redirect.uris": "org.qgisplatform.mobile:/logout",
+    "use.refresh.tokens": "true"
+  },
+  "defaultClientScopes": ["web-origins", "acr", "roles", "profile", "basic", "email"],
+  "optionalClientScopes": [],
+  "protocolMappers": [
+    {
+      "name": "qgis-platform-api-audience",
+      "protocol": "openid-connect",
+      "protocolMapper": "oidc-audience-mapper",
+      "consentRequired": false,
+      "config": {
+        "included.custom.audience": "qgis-platform-api",
+        "access.token.claim": "true",
+        "id.token.claim": "false"
+      }
+    },
+    {
+      "name": "groups",
+      "protocol": "openid-connect",
+      "protocolMapper": "oidc-group-membership-mapper",
+      "consentRequired": false,
+      "config": {
+        "full.path": "true",
+        "claim.name": "groups",
+        "access.token.claim": "true",
+        "id.token.claim": "true",
+        "userinfo.token.claim": "true"
+      }
+    }
+  ]
+}

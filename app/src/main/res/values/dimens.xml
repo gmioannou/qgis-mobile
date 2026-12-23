@@ -1,0 +1,4 @@
+<resources>
+    <!-- Allow deliberate, slower emulator/trackpad pinches; the span/slop threshold still filters jitter. -->
+    <dimen name="maplibre_minimum_scale_speed">0.05dp</dimen>
+</resources>
